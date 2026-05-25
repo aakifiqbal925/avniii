@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>💖 Secret Love Box 💖</title>
+
+<style>
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#ff4d6d,#ff758f,#ffb3c6);
+font-family:Arial;
+overflow:hidden;
+color:white;
+}
+
+/* floating emojis */
+.emoji{
+position:absolute;
+top:-50px;
+animation:fall linear infinite;
+opacity:0.7;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+}
+}
+
+/* main card */
+.box{
+background:rgba(0,0,0,0.25);
+backdrop-filter:blur(15px);
+padding:40px;
+border-radius:25px;
+text-align:center;
+width:320px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+z-index:10;
+}
+
+h1{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+p{
+font-size:0.95rem;
+opacity:0.9;
+}
+
+input{
+width:85%;
+padding:12px;
+border:none;
+border-radius:10px;
+text-align:center;
+margin-top:15px;
+outline:none;
+}
+
+button{
+margin-top:15px;
+padding:10px 25px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff1744;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.hint{
+font-size:0.8rem;
+opacity:0.8;
+margin-top:10px;
+}
+
+#msg{
+display:none;
+margin-top:20px;
+animation:pop 0.8s ease;
+}
+
+@keyframes pop{
+from{transform:scale(0);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+#msg h2{
+font-size:2rem;
+}
+
+#msg p{
+line-height:1.6;
+margin-top:10px;
+}
+
+.bigLove{
+font-size:1.8rem;
+margin-top:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>💖 Secret Love Box 💖</h1>
+
+<p>Sirf ek special person ke liye 🎀</p>
+
+<p class="hint">Hint: Insta bio number 😉</p>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<br>
+
+<button onclick="check()">Unlock 💝</button>
+
+<div id="msg">
+
+<h2>🎉 Surprise 🎉</h2>
+
+<p>
+Tum meri life ki wo smile ho 😍<br>
+jo har din mujhe jeene ki wajah deti hai 💖
+</p>
+
+<p class="bigLove">
+❤️ I LOVE YOU SO MUCH ❤️
+</p>
+
+<p>
+Tum ho toh sab kuch hai ✨<br>
+Tum nahi toh kuch bhi nahi 🥺
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+/* password */
+function check(){
+let p=document.getElementById("pass").value;
+
+if(p==="3107"){
+document.getElementById("msg").style.display="block";
+}else{
+alert("Oops 😢 Wrong Password");
+}
+}
+
+/* floating emojis */
+const emojis=["💖","❤️","✨","💫","😍","🥰"];
+
+for(let i=0;i<30;i++){
+let e=document.createElement("div");
+e.className="emoji";
+e.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+e.style.left=Math.random()*100+"vw";
+e.style.fontSize=(12+Math.random()*25)+"px";
+e.style.animationDuration=(3+Math.random()*5)+"s";
+document.body.appendChild(e);
+}
+
+</script>
+
+</body>
+</html>
